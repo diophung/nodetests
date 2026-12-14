@@ -34,6 +34,18 @@ class DependencySecurity(unittest.TestCase):
         for value in values:
             self.assertGreaterEqual(version(value), version("1.20.9"))
 
+    def test_express(self):
+        values = declared("package.json", "express")
+        self.assertTrue(values)
+        for value in values:
+            self.assertGreaterEqual(version(value), version("4.22.1"))
+
+    def test_debug(self):
+        values = declared("package.json", "debug")
+        self.assertTrue(values)
+        for value in values:
+            self.assertGreaterEqual(version(value), version("4.4.3"))
+
 
 if __name__ == "__main__":
     unittest.main()
